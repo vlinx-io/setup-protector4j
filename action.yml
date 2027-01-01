@@ -1,6 +1,6 @@
 name: 'Setup Protector4J CLI'
 author: 'VLINX Software, Inc.'
-description: 'Install, SHA-256 verify, and cache the Protector4J 7 CLI for Java bytecode protection, Native-Hybrid compilation, and Spring Boot / Tomcat packaging in GitHub Actions.'
+description: 'Install, SHA-256 verify, and cache Protector4J 7 CLI for Java 8–25 bytecode & Native-Hybrid protection in CI/CD.'
 branding:
   icon: 'shield'
   color: 'blue'
