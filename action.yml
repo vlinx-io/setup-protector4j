@@ -1,0 +1,44 @@
+name: 'Setup Protector4J CLI'
+author: 'VLINX Software, Inc.'
+description: 'Install, SHA-256 verify, and cache the Protector4J 7 CLI for Java bytecode protection, Native-Hybrid compilation, and Spring Boot / Tomcat packaging in GitHub Actions.'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  version:
+    description: 'Protector4J release version to install (three-segment semantic version, e.g. 7.0.1).'
+    required: false
+    default: '7.0.1'
+  sha256:
+    description: 'Expected 64-character hex SHA-256 checksum for the platform archive. Built-in for pinned releases (7.0.1); mandatory for non-pinned versions (fail-closed).'
+    required: false
+    default: ''
+  download-region:
+    description: 'Official download mirror region: com (dl.protector4j.com, default) or cn (dl.protector4j.cn).'
+    required: false
+    default: 'com'
+  task-file:
+    description: 'Optional path to a Protector4J YAML task file (e.g. p4j-task.yml). When provided, the action runs p4j --task-file <path> after setup.'
+    required: false
+    default: ''
+  args:
+    description: 'Optional extra CLI arguments passed to p4j when task-file is set (e.g. "--protect-tier native-hybrid --app-id com.acme.app").'
+    required: false
+    default: ''
+  working-directory:
+    description: 'Optional working directory when running task-file.'
+    required: false
+    default: ''
+
+outputs:
+  version:
+    description: 'Resolved Protector4J version installed by the action.'
+  cli-path:
+    description: 'Absolute path to the installed p4j CLI executable.'
+  install-dir:
+    description: 'Directory added to GITHUB_PATH containing the p4j CLI executable.'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.mjs'

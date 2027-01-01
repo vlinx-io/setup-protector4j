@@ -1,0 +1,26 @@
+{
+  "name": "@vlinx-io/setup-protector4j",
+  "version": "1.0.0",
+  "description": "Official GitHub Action to install, SHA-256 verify, and cache the Protector4J 7 CLI.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "protector4j",
+    "java",
+    "spring-boot",
+    "bytecode-encryption",
+    "native-hybrid",
+    "github-action"
+  ],
+  "author": "VLINX Software, Inc.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vlinx-io/setup-protector4j.git"
+  }
+}
